@@ -196,16 +196,16 @@ export const AdminView: React.FC = () => {
   }
 
   return (
-    <div className="w-full space-y-5 py-5 sm:py-8">
+    <div className="w-full space-y-4 sm:space-y-5 py-4 sm:py-8">
       {/* Admin Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 pb-3 border-b border-slate-200">
         <div>
-          <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-semibold mb-1">
+          <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] sm:text-xs font-semibold mb-1">
             <ShieldCheck className="w-3 h-3" />
             <span>ระบบจัดการหลังบ้าน</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-            จัดการข้อมูลบิลและสถานะหนี้
+          <h1 className="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            จัดการบิลและสถานะหนี้
           </h1>
         </div>
 
@@ -213,17 +213,17 @@ export const AdminView: React.FC = () => {
           <button
             onClick={handleResetData}
             title="รีเซ็ตกลับเป็นข้อมูลตัวอย่างเริ่มต้น 1-2 รายการ"
-            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer shadow-xs"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
-            <span>รีเซ็ตตัวอย่าง</span>
+            <RotateCcw className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-500" />
+            <span>รีเซ็ต</span>
           </button>
 
           <button
             onClick={() => setIsAddModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition-colors cursor-pointer"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             <span>เพิ่มบิลใหม่</span>
           </button>
         </div>
@@ -231,43 +231,43 @@ export const AdminView: React.FC = () => {
 
       {/* Action Notification Alert */}
       {actionSuccess && (
-        <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm rounded-xl flex items-center gap-2 animate-in fade-in-50">
-          <Check className="w-4 h-4 shrink-0 text-emerald-600" />
+        <div className="p-2.5 sm:p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] sm:text-sm rounded-xl flex items-center gap-2 animate-in fade-in-50">
+          <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-emerald-600" />
           <span>{actionSuccess}</span>
         </div>
       )}
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-            <DollarSign className="w-5 h-5" />
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
+        <div className="bg-white p-2.5 sm:p-4 rounded-xl border border-slate-200 shadow-xs flex flex-col sm:flex-row items-center sm:items-center gap-1.5 sm:gap-3 text-center sm:text-left">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <DollarSign className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-500">จำนวนบิลทั้งหมด</p>
-            <h3 className="text-xl font-bold text-slate-900">{totalBills} รายการ</h3>
+            <p className="text-[10px] sm:text-xs font-medium text-slate-500">ทั้งหมด</p>
+            <h3 className="text-base sm:text-xl font-bold text-slate-900">{totalBills}</h3>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-red-200 shadow-xs flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
-            <AlertTriangle className="w-5 h-5" />
+        <div className="bg-white p-2.5 sm:p-4 rounded-xl border border-red-200 shadow-xs flex flex-col sm:flex-row items-center sm:items-center gap-1.5 sm:gap-3 text-center sm:text-left">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+            <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
-          <div>
-            <p className="text-xs font-medium text-red-600">ค้างชำระ ({unpaidBills.length} บิล)</p>
-            <h3 className="text-xl font-bold text-red-600">
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-xs font-medium text-red-600">ค้าง ({unpaidBills.length})</p>
+            <h3 className="text-sm sm:text-xl font-bold text-red-600 truncate">
               {formatCurrency(totalUnpaidAmount)}
             </h3>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-emerald-200 shadow-xs flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-            <CheckCircle2 className="w-5 h-5" />
+        <div className="bg-white p-2.5 sm:p-4 rounded-xl border border-emerald-200 shadow-xs flex flex-col sm:flex-row items-center sm:items-center gap-1.5 sm:gap-3 text-center sm:text-left">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
-          <div>
-            <p className="text-xs font-medium text-emerald-600">ชำระแล้ว ({paidBills.length} บิล)</p>
-            <h3 className="text-xl font-bold text-emerald-700">
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-xs font-medium text-emerald-600">ชำระ ({paidBills.length})</p>
+            <h3 className="text-sm sm:text-xl font-bold text-emerald-700 truncate">
               {formatCurrency(totalPaidAmount)}
             </h3>
           </div>

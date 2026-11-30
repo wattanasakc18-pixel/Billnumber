@@ -24,19 +24,19 @@
 
   <!-- ================= TOP NAVBAR ================= -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs">
-    <div class="max-w-4xl mx-auto px-4 py-3">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
         <!-- Logo & Title -->
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 shrink-0">
-            <i data-lucide="receipt" class="w-5 h-5"></i>
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 shrink-0">
+            <i data-lucide="receipt" class="w-4 h-4 sm:w-5 sm:h-5"></i>
           </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-bold text-lg text-slate-900 tracking-tight">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <span class="font-bold text-base sm:text-lg text-slate-900 tracking-tight">
                 BillCheck
               </span>
-              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200/60 whitespace-nowrap">
+              <span class="text-[10px] sm:text-[11px] font-medium px-1.5 sm:px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200/60 whitespace-nowrap">
                 ระบบตรวจสอบบิล
               </span>
             </div>
@@ -51,18 +51,18 @@
           <button
             id="btnTabUser"
             onclick="switchView('user')"
-            class="flex items-center justify-center gap-1.5 py-2 px-4 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-blue-700 shadow-xs cursor-pointer whitespace-nowrap"
+            class="flex items-center justify-center gap-1 sm:gap-1.5 py-1.5 sm:py-2 px-2 sm:px-4 rounded-lg text-[11px] sm:text-sm font-semibold transition-all bg-white text-blue-700 shadow-xs cursor-pointer whitespace-nowrap"
           >
-            <i data-lucide="user" class="w-4 h-4"></i>
+            <i data-lucide="user" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
             <span>สำหรับลูกค้า</span>
           </button>
           <button
             id="btnTabAdmin"
             onclick="switchView('admin')"
-            class="flex items-center justify-center gap-1.5 py-2 px-4 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap"
+            class="flex items-center justify-center gap-1 sm:gap-1.5 py-1.5 sm:py-2 px-2 sm:px-4 rounded-lg text-[11px] sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap"
           >
-            <i data-lucide="shield-check" class="w-4 h-4"></i>
-            <span>ผู้ดูแลระบบ (Admin)</span>
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+            <span>ผู้ดูแลระบบ</span>
           </button>
         </div>
       </div>
@@ -226,34 +226,34 @@
             </div>
           </div>
 
-          <!-- Section 1: Unpaid Bills (เดือนที่ค้างชำระ) -->
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-3">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-              <div class="flex items-center gap-2">
-                <div class="w-2.5 h-2.5 rounded-full bg-red-500"></div>
-                <h3 class="font-bold text-slate-900 text-base sm:text-lg">
-                  รายการที่ค้างชำระ (เดือนที่ต้องชำระ)
+          <!-- Section 1: Unpaid Bills -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between gap-2 pb-2.5 sm:pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-red-500 shrink-0"></div>
+                <h3 class="font-bold text-slate-900 text-sm sm:text-lg truncate">
+                  รายการค้างชำระ
                 </h3>
               </div>
-              <span id="unpaidCountBadge" class="text-xs font-medium px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200">
+              <span id="unpaidCountBadge" class="text-[10px] sm:text-xs font-medium px-1.5 sm:px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 whitespace-nowrap shrink-0">
                 0 รายการ
               </span>
             </div>
-            <div id="unpaidBillsList" class="grid gap-3 sm:grid-cols-2">
+            <div id="unpaidBillsList" class="grid gap-2.5 sm:gap-3 sm:grid-cols-2">
               <!-- Injected by JS -->
             </div>
           </div>
 
-          <!-- Section 2: Paid Bills History (ประวัติบิลที่ชำระแล้ว) -->
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-3">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-              <div class="flex items-center gap-2">
-                <div class="w-2.5 h-2.5 rounded-full bg-emerald-500"></div>
-                <h3 class="font-bold text-slate-900 text-base sm:text-lg">
-                  ประวัติบิลที่ชำระแล้ว (จ่ายเดือนไหนไปบ้าง)
+          <!-- Section 2: Paid Bills History -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between gap-2 pb-2.5 sm:pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-500 shrink-0"></div>
+                <h3 class="font-bold text-slate-900 text-sm sm:text-lg truncate">
+                  ประวัติชำระแล้ว
                 </h3>
               </div>
-              <span id="paidCountBadge" class="text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span id="paidCountBadge" class="text-[10px] sm:text-xs font-medium px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap shrink-0">
                 0 รายการ
               </span>
             </div>
@@ -760,13 +760,13 @@ git push -u origin main
       if (view === 'user') {
         userView.classList.remove('hidden');
         adminView.classList.add('hidden');
-        btnTabUser.className = 'flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-blue-700 shadow-xs cursor-pointer whitespace-nowrap';
-        btnTabAdmin.className = 'flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap';
+        btnTabUser.className = 'flex items-center justify-center gap-1 sm:gap-1.5 py-1.5 sm:py-2 px-2 sm:px-4 rounded-lg text-[11px] sm:text-sm font-semibold transition-all bg-white text-blue-700 shadow-xs cursor-pointer whitespace-nowrap';
+        btnTabAdmin.className = 'flex items-center justify-center gap-1 sm:gap-1.5 py-1.5 sm:py-2 px-2 sm:px-4 rounded-lg text-[11px] sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap';
       } else {
         userView.classList.add('hidden');
         adminView.classList.remove('hidden');
-        btnTabAdmin.className = 'flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-700 shadow-xs cursor-pointer whitespace-nowrap';
-        btnTabUser.className = 'flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap';
+        btnTabAdmin.className = 'flex items-center justify-center gap-1 sm:gap-1.5 py-1.5 sm:py-2 px-2 sm:px-4 rounded-lg text-[11px] sm:text-sm font-semibold transition-all bg-white text-indigo-700 shadow-xs cursor-pointer whitespace-nowrap';
+        btnTabUser.className = 'flex items-center justify-center gap-1 sm:gap-1.5 py-1.5 sm:py-2 px-2 sm:px-4 rounded-lg text-[11px] sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap';
 
         if (isAdminAuth) {
           showAdminDashboard();
