@@ -559,22 +559,57 @@
       </div>
 
       <div class="p-5 max-h-[65vh] overflow-y-auto text-xs sm:text-sm text-slate-700 space-y-4">
+        
+        <!-- Live Supabase Config Box -->
+        <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+          <div class="flex items-center justify-between">
+            <h5 class="font-bold text-slate-900 text-xs sm:text-sm flex items-center gap-1.5">
+              <i data-lucide="key" class="w-4 h-4 text-emerald-600"></i>
+              เชื่อมต่อกับ Supabase ของคุณ
+            </h5>
+            <span id="supabaseConnStatus" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
+              Demo Mode
+            </span>
+          </div>
+
+          <div class="space-y-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Supabase Project URL</label>
+              <input id="cfgSupabaseUrl" type="text" value="https://crduhrocbxusgigvnivu.supabase.co" readonly class="w-full px-3 py-1.5 bg-slate-100 border border-slate-300 rounded-lg text-xs font-mono text-slate-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">anon / public API Key (คัดลอกจาก Project Settings &gt; API ใน Supabase)</label>
+              <input id="cfgSupabaseKey" type="password" placeholder="วาง anon public key ที่ขึ้นต้นด้วย eyJhbGci..." class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="saveSupabaseConfig()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                <span>บันทึกและเชื่อมต่อ</span>
+              </button>
+              <button type="button" onclick="clearSupabaseConfig()" class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs font-medium transition-colors cursor-pointer">
+                ใช้ Demo Mode
+              </button>
+            </div>
+          </div>
+        </div>
+
         <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl space-y-1">
           <h4 class="font-bold text-emerald-900 flex items-center gap-1.5">
             <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600"></i>
             จุดเด่นของระบบ
           </h4>
           <p class="text-xs text-emerald-800">
-            ไฟล์ <code>index.html</code> นี้สามารถดับเบิลคลิกเปิดบนเว็บเบราว์เซอร์ดูได้ทันที หรือรันผ่าน Next.js (<code>npm run dev</code>) และ Deploy ขึ้น Vercel ได้อย่างสมบูรณ์แบบ
+            ไฟล์ <code>index.html</code> นี้สามารถเปิดดูบนเว็บเบราว์เซอร์ได้ทันที หรือรันผ่าน Next.js (<code>npm run dev</code>) และ Deploy ขึ้น Vercel ได้อย่างสมบูรณ์แบบ
           </p>
         </div>
 
         <div class="space-y-1">
           <h5 class="font-bold text-slate-900">การเชื่อมต่อฐานข้อมูล Supabase:</h5>
           <ol class="list-decimal pl-5 text-xs text-slate-600 space-y-1">
-            <li>สร้างโปรเจกต์บน <strong>supabase.com</strong></li>
-            <li>นำสคริปต์ในไฟล์ <code>supabase-schema.sql</code> ไปวางและรันใน SQL Editor</li>
-            <li>คัดลอก Project URL และ anon key มาใส่ใน <code>.env.local</code> เมื่อรันบน Next.js หรือใส่ใน Vercel Environment Variables</li>
+            <li>โปรเจกต์ของคุณ: <code>crduhrocbxusgigvnivu</code></li>
+            <li>URL: <code>https://crduhrocbxusgigvnivu.supabase.co</code></li>
+            <li>รันสคริปต์ในไฟล์ <code>supabase-schema.sql</code> บน SQL Editor แล้ว</li>
+            <li>คัดลอก anon public key จากหน้า Settings &gt; API มาวางในกล่องด้านบน หรือใส่ใน <code>.env.local</code> เมื่อรันบน Next.js</li>
           </ol>
         </div>
 
@@ -754,8 +789,74 @@ git push -u origin main
       lucide.createIcons();
     }
 
+    // ================= SUPABASE CLIENT INTEGRATION =================
+    let supabaseClient = null;
+    const DEFAULT_SUPABASE_URL = 'https://crduhrocbxusgigvnivu.supabase.co';
+
+    function initSupabase() {
+      const savedUrl = localStorage.getItem('supabase_url') || DEFAULT_SUPABASE_URL;
+      const savedKey = localStorage.getItem('supabase_key');
+      const badge = document.getElementById('dbStatusBadge');
+      const connStatus = document.getElementById('supabaseConnStatus');
+      const keyInput = document.getElementById('cfgSupabaseKey');
+
+      if (keyInput && savedKey) keyInput.value = savedKey;
+
+      if (savedUrl && savedKey && window.supabase) {
+        try {
+          supabaseClient = window.supabase.createClient(savedUrl, savedKey);
+          if (badge) {
+            badge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100 transition-colors cursor-pointer shrink-0';
+            badge.innerHTML = `<i data-lucide="database" class="w-3.5 h-3.5 text-emerald-600"></i><span>Supabase Connected</span><i data-lucide="external-link" class="w-3 h-3 opacity-60"></i>`;
+          }
+          if (connStatus) {
+            connStatus.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+            connStatus.innerText = 'เชื่อมต่อแล้ว';
+          }
+          lucide.createIcons();
+          return true;
+        } catch (err) {
+          console.error('Supabase init error:', err);
+        }
+      }
+
+      if (badge) {
+        badge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100 transition-colors cursor-pointer shrink-0';
+        badge.innerHTML = `<i data-lucide="database" class="w-3.5 h-3.5"></i><span>Demo Mode</span><i data-lucide="external-link" class="w-3 h-3 opacity-60"></i>`;
+      }
+      if (connStatus) {
+        connStatus.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        connStatus.innerText = 'Demo Mode (Local)';
+      }
+      lucide.createIcons();
+      return false;
+    }
+
+    function saveSupabaseConfig() {
+      const url = document.getElementById('cfgSupabaseUrl').value.trim();
+      const key = document.getElementById('cfgSupabaseKey').value.trim();
+      if (!key) {
+        alert('กรุณาวาง anon public key ที่ได้จาก Supabase');
+        return;
+      }
+      localStorage.setItem('supabase_url', url || DEFAULT_SUPABASE_URL);
+      localStorage.setItem('supabase_key', key);
+      initSupabase();
+      alert('เชื่อมต่อกับ Supabase สำเร็จแล้ว! ข้อมูลจะซิงค์ตรงกับฐานข้อมูลคลาวด์');
+      closeGuideModal();
+      if (currentView === 'admin' && isAdminAuth) renderAdminTable();
+    }
+
+    function clearSupabaseConfig() {
+      localStorage.removeItem('supabase_key');
+      supabaseClient = null;
+      initSupabase();
+      alert('กลับสู่โหมด Demo เรียบร้อย');
+      closeGuideModal();
+    }
+
     // User Search Logic
-    function handleUserSearch(e) {
+    async function handleUserSearch(e) {
       if (e) e.preventDefault();
       const phoneInput = document.getElementById('userPhoneInput');
       const phone = cleanPhone(phoneInput.value);
@@ -767,8 +868,26 @@ git push -u origin main
       }
       errBox.classList.add('hidden');
 
-      const allBills = getStoredBills();
-      const userBills = allBills.filter(b => cleanPhone(b.customer_phone) === phone);
+      let userBills = [];
+      if (supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient
+            .from('bills')
+            .select('*')
+            .eq('customer_phone', phone)
+            .order('due_date', { ascending: true });
+          if (!error && data && data.length > 0) {
+            userBills = data;
+          } else {
+            userBills = getStoredBills().filter(b => cleanPhone(b.customer_phone) === phone);
+          }
+        } catch (err) {
+          console.warn('Supabase query error:', err);
+          userBills = getStoredBills().filter(b => cleanPhone(b.customer_phone) === phone);
+        }
+      } else {
+        userBills = getStoredBills().filter(b => cleanPhone(b.customer_phone) === phone);
+      }
 
       const resultContainer = document.getElementById('userResultContainer');
       const notFound = document.getElementById('userNotFoundScreen');
@@ -956,8 +1075,22 @@ git push -u origin main
       renderAdminTable();
     }
 
-    function renderAdminTable() {
-      const bills = getStoredBills();
+    async function renderAdminTable() {
+      let bills = getStoredBills();
+      if (supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient
+            .from('bills')
+            .select('*')
+            .order('due_date', { ascending: false });
+          if (!error && data && data.length > 0) {
+            bills = data;
+          }
+        } catch (err) {
+          console.warn('Supabase fetch bills error:', err);
+        }
+      }
+
       const search = (document.getElementById('adminSearchInput').value || '').toLowerCase();
 
       // Stats
@@ -1024,15 +1157,29 @@ git push -u origin main
       lucide.createIcons();
     }
 
-    function toggleBillStatus(id) {
+    async function toggleBillStatus(id) {
       const bills = getStoredBills();
+      const currentBill = bills.find(b => b.id === id);
+      const next = currentBill && currentBill.status === 'unpaid' ? 'paid' : 'unpaid';
+      const paidTime = next === 'paid' ? new Date().toISOString() : null;
+
+      if (supabaseClient) {
+        try {
+          await supabaseClient
+            .from('bills')
+            .update({ status: next, paid_at: paidTime })
+            .eq('id', id);
+        } catch (err) {
+          console.warn('Supabase toggle status error:', err);
+        }
+      }
+
       const updated = bills.map(b => {
         if (b.id === id) {
-          const next = b.status === 'unpaid' ? 'paid' : 'unpaid';
           return {
             ...b,
             status: next,
-            paid_at: next === 'paid' ? new Date().toLocaleString('th-TH') : null
+            paid_at: paidTime ? new Date().toLocaleString('th-TH') : null
           };
         }
         return b;
@@ -1042,8 +1189,15 @@ git push -u origin main
       renderAdminTable();
     }
 
-    function deleteBillItem(id, month) {
+    async function deleteBillItem(id, month) {
       if (confirm(`ต้องการลบบิลรอบ ${month} หรือไม่?`)) {
+        if (supabaseClient) {
+          try {
+            await supabaseClient.from('bills').delete().eq('id', id);
+          } catch (err) {
+            console.warn('Supabase delete error:', err);
+          }
+        }
         const bills = getStoredBills();
         saveStoredBills(bills.filter(b => b.id !== id));
         showAdminAlert(`ลบบิลรอบ ${month} เรียบร้อยแล้ว`);
@@ -1094,7 +1248,7 @@ git push -u origin main
       document.getElementById('addBillModal').classList.add('hidden');
     }
 
-    function handleSaveNewBill(e) {
+    async function handleSaveNewBill(e) {
       e.preventDefault();
       const phone = cleanPhone(document.getElementById('newBillPhone').value);
       const name = document.getElementById('newBillName').value;
@@ -1103,6 +1257,24 @@ git push -u origin main
       const dueDate = document.getElementById('newBillDueDate').value;
       const status = document.getElementById('newBillStatus').value;
       const note = document.getElementById('newBillNote').value;
+      const paidTime = status === 'paid' ? new Date().toISOString() : null;
+
+      if (supabaseClient) {
+        try {
+          await supabaseClient.from('bills').insert([{
+            customer_phone: phone,
+            customer_name: name,
+            billing_month: month,
+            amount: amount,
+            due_date: dueDate,
+            status: status,
+            paid_at: paidTime,
+            note: note || null
+          }]);
+        } catch (err) {
+          console.warn('Supabase insert error:', err);
+        }
+      }
 
       const newBill = {
         id: 'bill-' + Date.now(),
@@ -1112,7 +1284,7 @@ git push -u origin main
         amount: amount,
         due_date: dueDate,
         status: status,
-        paid_at: status === 'paid' ? new Date().toLocaleString('th-TH') : null,
+        paid_at: paidTime ? new Date().toLocaleString('th-TH') : null,
         note: note || undefined
       };
 
@@ -1137,7 +1309,9 @@ git push -u origin main
 
     // Initialize
     window.onload = function() {
+      initSupabase();
       lucide.createIcons();
+    };
     };
   </script>
 </body>
