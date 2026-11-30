@@ -50,10 +50,24 @@ export const AdminView: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (isAuthenticated) {
-      loadData();
-    }
-  }, [isAuthenticated, loadData]);
+    if (!isAuthenticated) return;
+    let isMounted = true;
+    (async () => {
+      try {
+        const data = await getAllBills();
+        if (isMounted) {
+          setBills(data);
+          setLoading(false);
+        }
+      } catch (err) {
+        console.error(err);
+        if (isMounted) setLoading(false);
+      }
+    })();
+    return () => {
+      isMounted = false;
+    };
+  }, [isAuthenticated]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();

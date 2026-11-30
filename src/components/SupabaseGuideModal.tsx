@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { X, Database, Copy, Check, Terminal, Globe, Cloud, Sparkles, BookOpen } from 'lucide-react';
+import { X, Database, Copy, Check, Terminal, Globe, Cloud, Sparkles } from 'lucide-react';
 
 interface SupabaseGuideModalProps {
   isOpen: boolean;

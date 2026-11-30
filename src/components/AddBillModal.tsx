@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import { X, Plus, AlertCircle, Calendar, Phone, User, DollarSign, FileText } from 'lucide-react';
-import { Bill } from '@/lib/types';
 import { createBill } from '@/lib/bill-service';
 
 interface AddBillModalProps {
