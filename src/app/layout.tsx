@@ -22,7 +22,13 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+      <body className="min-h-full flex flex-col text-slate-900 antialiased selection:bg-blue-600 selection:text-white relative">
+        {/* iOS 26 Ambient Liquid Mesh Backdrop */}
+        <div className="ios-mesh-backdrop" aria-hidden="true">
+          <div className="ios-mesh-orb w-96 h-96 -top-20 -left-20 bg-blue-200/50" />
+          <div className="ios-mesh-orb w-[420px] h-[420px] top-1/4 -right-20 bg-indigo-200/45" style={{ animationDelay: '-6s' }} />
+          <div className="ios-mesh-orb w-96 h-96 -bottom-10 left-1/4 bg-sky-200/50" style={{ animationDelay: '-12s' }} />
+        </div>
         {children}
       </body>
     </html>

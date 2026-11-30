@@ -10,7 +10,7 @@ export default function HomePage() {
   const [currentView, setCurrentView] = useState<'user' | 'admin'>('user');
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-transparent">
       {/* Navigation Header with View Switcher */}
       <Navbar
         currentView={currentView}

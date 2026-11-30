@@ -13,20 +13,20 @@ export const Navbar: React.FC<NavbarProps> = ({
   onViewChange,
 }) => {
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs">
-      <div className="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3">
+    <header className="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2">
+      <div className="max-w-4xl mx-auto liquid-glass rounded-full px-3.5 sm:px-5 py-2 glass-specular-rim transition-all duration-300">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
           {/* Brand Logo & Title */}
-          <div className="flex items-center gap-2">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 shrink-0">
-              <Receipt className="w-4 h-4 sm:w-5 sm:h-5" />
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-sky-500 flex items-center justify-center text-white shadow-md shadow-blue-500/25 shrink-0 border border-white/40">
+              <Receipt className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 sm:gap-2">
-                <span className="font-bold text-base sm:text-lg text-slate-900 tracking-tight">
+                <span className="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">
                   BillCheck
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-medium px-1.5 sm:px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200/60 whitespace-nowrap">
+                <span className="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-700 border border-blue-400/20 whitespace-nowrap backdrop-blur-xs">
                   ระบบตรวจสอบบิล
                 </span>
               </div>
@@ -36,13 +36,20 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
-          {/* Segmented Switcher */}
-          <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-xl border border-slate-200/80 sm:w-auto w-full">
+          {/* iOS 26 Liquid Glass Segmented Pill Switcher with Sliding Indicator */}
+          <div className="relative grid grid-cols-2 p-1 bg-slate-200/50 backdrop-blur-md rounded-full border border-white/60 shadow-[inset_0_1px_3px_rgba(0,0,0,0.06)] sm:w-auto w-full overflow-hidden">
+            {/* Sliding Pill Indicator */}
+            <div
+              className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-white shadow-[0_4px_16px_rgba(15,23,42,0.1),0_1px_3px_rgba(15,23,42,0.06)] border border-white/90 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                currentView === 'user' ? 'left-1' : 'left-[calc(50%)]'
+              }`}
+            />
+
             <button
               onClick={() => onViewChange('user')}
-              className={`flex items-center justify-center gap-1 sm:gap-1.5 py-1.5 sm:py-2 px-2 sm:px-4 rounded-lg text-[11px] sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+              className={`relative z-10 flex items-center justify-center gap-1.5 py-1.5 sm:py-2 px-3 sm:px-4 rounded-full text-[11px] sm:text-xs font-semibold transition-all duration-200 cursor-pointer whitespace-nowrap active:scale-[0.96] ${
                 currentView === 'user'
-                  ? 'bg-white text-blue-700 shadow-xs'
+                  ? 'text-blue-700'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -52,9 +59,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               onClick={() => onViewChange('admin')}
-              className={`flex items-center justify-center gap-1 sm:gap-1.5 py-1.5 sm:py-2 px-2 sm:px-4 rounded-lg text-[11px] sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+              className={`relative z-10 flex items-center justify-center gap-1.5 py-1.5 sm:py-2 px-3 sm:px-4 rounded-full text-[11px] sm:text-xs font-semibold transition-all duration-200 cursor-pointer whitespace-nowrap active:scale-[0.96] ${
                 currentView === 'admin'
-                  ? 'bg-white text-indigo-700 shadow-xs'
+                  ? 'text-indigo-700'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
