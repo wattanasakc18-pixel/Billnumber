@@ -6,14 +6,12 @@ import {
   Plus,
   Search,
   CheckCircle2,
-  Clock,
   Trash2,
   RotateCcw,
   DollarSign,
   AlertTriangle,
   Lock,
   KeyRound,
-  Eye,
   Check,
 } from 'lucide-react';
 import { Bill } from '@/lib/types';
@@ -28,7 +26,6 @@ import {
 import { AddBillModal } from './AddBillModal';
 
 export const AdminView: React.FC = () => {
-  // Simple PIN protection for admin view demonstration
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [pin, setPin] = useState('');
   const [pinError, setPinError] = useState(false);
@@ -60,7 +57,6 @@ export const AdminView: React.FC = () => {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // Default PIN: 1234 or empty quick login
     if (pin === '1234' || pin === 'admin') {
       setIsAuthenticated(true);
       setPinError(false);
@@ -103,7 +99,6 @@ export const AdminView: React.FC = () => {
     }
   };
 
-  // Filter bills
   const filteredBills = bills.filter((bill) => {
     const matchesSearch =
       bill.customer_phone.includes(searchTerm) ||
@@ -116,7 +111,6 @@ export const AdminView: React.FC = () => {
     return matchesSearch && matchesStatus;
   });
 
-  // Calculate statistics
   const totalBills = bills.length;
   const unpaidBills = bills.filter((b) => b.status === 'unpaid');
   const paidBills = bills.filter((b) => b.status === 'paid');
@@ -124,17 +118,16 @@ export const AdminView: React.FC = () => {
   const totalUnpaidAmount = unpaidBills.reduce((acc, b) => acc + Number(b.amount || 0), 0);
   const totalPaidAmount = paidBills.reduce((acc, b) => acc + Number(b.amount || 0), 0);
 
-  // If not authenticated, show PIN Screen
   if (!isAuthenticated) {
     return (
-      <div className="max-w-md mx-auto py-16 px-4">
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center space-y-6">
-          <div className="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto shadow-inner">
-            <Lock className="w-7 h-7" />
+      <div className="max-w-sm mx-auto py-8">
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 text-center space-y-5">
+          <div className="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto shadow-inner">
+            <Lock className="w-6 h-6" />
           </div>
 
           <div>
-            <h2 className="text-xl font-bold text-slate-900">
+            <h2 className="text-lg font-bold text-slate-900">
               เข้าสู่ระบบผู้ดูแลระบบ (Admin)
             </h2>
             <p className="text-xs text-slate-500 mt-1">
@@ -163,7 +156,7 @@ export const AdminView: React.FC = () => {
               {pinError && (
                 <p className="text-xs text-red-600 mt-1 flex items-center gap-1">
                   <AlertTriangle className="w-3.5 h-3.5" />
-                  รหัสผ่านไม่ถูกต้อง (ลอง 1234 หรือคลิกปุ่มเข้าสู่ระบบด่วน)
+                  รหัสผ่านไม่ถูกต้อง (ลอง 1234 หรือคลิกปุ่มด้านล่าง)
                 </p>
               )}
             </div>
@@ -180,7 +173,7 @@ export const AdminView: React.FC = () => {
               onClick={handleQuickLogin}
               className="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-xl transition-colors cursor-pointer"
             >
-              🚀 ทดลองเข้าสู่ระบบด่วน (Bypass สำหรับตรวจงาน)
+              🚀 ทดลองเข้าสู่ระบบด่วน (Bypass)
             </button>
           </form>
         </div>
@@ -189,35 +182,32 @@ export const AdminView: React.FC = () => {
   }
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6 py-6">
+    <div className="w-full space-y-5 py-5 sm:py-8">
       {/* Admin Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-semibold mb-1">
-            <ShieldCheck className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-semibold mb-1">
+            <ShieldCheck className="w-3 h-3" />
             <span>ระบบจัดการหลังบ้าน</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
             จัดการข้อมูลบิลและสถานะหนี้
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500">
-            ดูรายการบิลทั้งหมด เพิ่มบิลใหม่ อัปเดตสถานะการชำระเงิน หรือลบบิล
-          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2">
           <button
             onClick={handleResetData}
             title="รีเซ็ตกลับเป็นข้อมูลตัวอย่างเริ่มต้น 1-2 รายการ"
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer shadow-xs"
           >
             <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
-            <span>รีเซ็ตข้อมูลตัวอย่าง</span>
+            <span>รีเซ็ตตัวอย่าง</span>
           </button>
 
           <button
             onClick={() => setIsAddModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>เพิ่มบิลใหม่</span>
@@ -234,195 +224,171 @@ export const AdminView: React.FC = () => {
       )}
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {/* Total Bills */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-            <DollarSign className="w-6 h-6" />
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <DollarSign className="w-5 h-5" />
           </div>
           <div>
             <p className="text-xs font-medium text-slate-500">จำนวนบิลทั้งหมด</p>
-            <h3 className="text-2xl font-bold text-slate-900">{totalBills} รายการ</h3>
-            <p className="text-xs text-slate-400">ในระบบปัจจุบัน</p>
+            <h3 className="text-xl font-bold text-slate-900">{totalBills} รายการ</h3>
           </div>
         </div>
 
-        {/* Unpaid */}
-        <div className="bg-white p-5 rounded-2xl border border-red-200 shadow-xs flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
-            <AlertTriangle className="w-6 h-6" />
+        <div className="bg-white p-4 rounded-xl border border-red-200 shadow-xs flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+            <AlertTriangle className="w-5 h-5" />
           </div>
           <div>
             <p className="text-xs font-medium text-red-600">ค้างชำระ ({unpaidBills.length} บิล)</p>
-            <h3 className="text-2xl font-bold text-red-600">
+            <h3 className="text-xl font-bold text-red-600">
               {formatCurrency(totalUnpaidAmount)}
             </h3>
-            <p className="text-xs text-slate-400">ยอดหนี้ที่ยังไม่ได้รับชำระ</p>
           </div>
         </div>
 
-        {/* Paid */}
-        <div className="bg-white p-5 rounded-2xl border border-emerald-200 shadow-xs flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-            <CheckCircle2 className="w-6 h-6" />
+        <div className="bg-white p-4 rounded-xl border border-emerald-200 shadow-xs flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-5 h-5" />
           </div>
           <div>
             <p className="text-xs font-medium text-emerald-600">ชำระแล้ว ({paidBills.length} บิล)</p>
-            <h3 className="text-2xl font-bold text-emerald-700">
+            <h3 className="text-xl font-bold text-emerald-700">
               {formatCurrency(totalPaidAmount)}
             </h3>
-            <p className="text-xs text-slate-400">ยอดที่ได้รับชำระเรียบร้อย</p>
           </div>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+          <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
           <input
             type="text"
-            placeholder="ค้นหาด้วยเบอร์โทร, ชื่อลูกค้า, หรือรอบบิล..."
+            placeholder="ค้นหาเบอร์โทร, ชื่อ, รอบบิล..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+            className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
           />
         </div>
 
-        <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl self-start sm:self-auto">
+        <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-lg sm:w-auto w-full">
           <button
             onClick={() => setFilterStatus('all')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            className={`px-2.5 py-1 text-center rounded text-xs transition-all ${
               filterStatus === 'all'
-                ? 'bg-white text-slate-900 shadow-xs'
+                ? 'bg-white text-slate-900 shadow-xs font-semibold'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            ทั้งหมด ({bills.length})
+            ทั้งหมด
           </button>
           <button
             onClick={() => setFilterStatus('unpaid')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            className={`px-2.5 py-1 text-center rounded text-xs transition-all ${
               filterStatus === 'unpaid'
                 ? 'bg-red-50 text-red-700 shadow-xs font-semibold'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            ค้างชำระ ({unpaidBills.length})
+            ค้างชำระ
           </button>
           <button
             onClick={() => setFilterStatus('paid')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            className={`px-2.5 py-1 text-center rounded text-xs transition-all ${
               filterStatus === 'paid'
                 ? 'bg-emerald-50 text-emerald-700 shadow-xs font-semibold'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            ชำระแล้ว ({paidBills.length})
+            ชำระแล้ว
           </button>
         </div>
       </div>
 
       {/* Bills Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
         {loading ? (
-          <div className="py-16 text-center text-slate-500">
+          <div className="py-12 text-center text-slate-500">
             <div className="w-6 h-6 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
             <p className="text-xs">กำลังโหลดข้อมูลบิล...</p>
           </div>
         ) : filteredBills.length === 0 ? (
-          <div className="py-16 text-center text-slate-500">
+          <div className="py-12 text-center text-slate-500">
             <Search className="w-8 h-8 text-slate-300 mx-auto mb-2" />
             <p className="text-sm font-medium">ไม่พบรายการบิลตามเงื่อนไข</p>
-            <p className="text-xs text-slate-400 mt-1">ลองเปลี่ยนคำค้นหาหรือตัวกรอง</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm border-collapse">
+            <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[600px]">
               <thead>
-                <tr className="bg-slate-50/80 border-b border-slate-200 text-xs font-semibold text-slate-600">
-                  <th className="py-3.5 px-4">เบอร์โทรศัพท์</th>
-                  <th className="py-3.5 px-4">ชื่อลูกค้า</th>
-                  <th className="py-3.5 px-4">รอบบิล (เดือน)</th>
-                  <th className="py-3.5 px-4 text-right">จำนวนเงิน</th>
-                  <th className="py-3.5 px-4">วันครบกำหนด</th>
-                  <th className="py-3.5 px-4">สถานะ</th>
-                  <th className="py-3.5 px-4 text-center">จัดการ</th>
+                <tr className="bg-slate-50/90 border-b border-slate-200 text-xs font-semibold text-slate-600">
+                  <th className="py-3 px-3">เบอร์โทรศัพท์</th>
+                  <th className="py-3 px-3">ชื่อลูกค้า</th>
+                  <th className="py-3 px-3">รอบบิล (เดือน)</th>
+                  <th className="py-3 px-3 text-right">จำนวนเงิน</th>
+                  <th className="py-3 px-3">วันครบกำหนด</th>
+                  <th className="py-3 px-3">สถานะ</th>
+                  <th className="py-3 px-3 text-center">จัดการ</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {filteredBills.map((bill) => (
                   <tr key={bill.id} className="hover:bg-slate-50/60 transition-colors">
-                    {/* Phone */}
-                    <td className="py-3 px-4 font-mono font-medium text-slate-900">
+                    <td className="py-2.5 px-3 font-mono font-medium text-slate-900">
                       {formatPhone(bill.customer_phone)}
                     </td>
-
-                    {/* Customer Name */}
-                    <td className="py-3 px-4 text-slate-800 font-medium">
+                    <td className="py-2.5 px-3 text-slate-800 font-medium">
                       {bill.customer_name}
                     </td>
-
-                    {/* Billing Month */}
-                    <td className="py-3 px-4">
+                    <td className="py-2.5 px-3">
                       <span className="font-semibold text-slate-900">
                         {bill.billing_month}
                       </span>
                       {bill.note && (
-                        <p className="text-[11px] text-slate-400 truncate max-w-[180px]">
+                        <p className="text-[10px] text-slate-400 truncate max-w-[140px]">
                           {bill.note}
                         </p>
                       )}
                     </td>
-
-                    {/* Amount */}
-                    <td className="py-3 px-4 text-right font-bold">
+                    <td className="py-2.5 px-3 text-right font-bold">
                       <span className={bill.status === 'unpaid' ? 'text-red-600' : 'text-slate-800'}>
                         {formatCurrency(bill.amount)}
                       </span>
                     </td>
-
-                    {/* Due Date */}
-                    <td className="py-3 px-4 text-xs text-slate-600">
+                    <td className="py-2.5 px-3 text-xs text-slate-600">
                       {bill.due_date}
                     </td>
-
-                    {/* Status Badge & Toggle */}
-                    <td className="py-3 px-4">
+                    <td className="py-2.5 px-3">
                       {bill.status === 'unpaid' ? (
                         <button
                           onClick={() => handleToggleStatus(bill)}
                           title="คลิกเพื่อเปลี่ยนเป็นชำระแล้ว"
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700 hover:bg-emerald-100 hover:text-emerald-800 transition-colors cursor-pointer group"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-700 hover:bg-emerald-100 hover:text-emerald-800 transition-colors cursor-pointer"
                         >
-                          <AlertTriangle className="w-3 h-3 group-hover:hidden" />
-                          <Check className="w-3 h-3 hidden group-hover:inline" />
+                          <AlertTriangle className="w-3 h-3" />
                           <span>ค้างชำระ</span>
                         </button>
                       ) : (
                         <button
                           onClick={() => handleToggleStatus(bill)}
                           title="คลิกเพื่อเปลี่ยนเป็นค้างชำระ"
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 hover:bg-red-100 hover:text-red-700 transition-colors cursor-pointer group"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 hover:bg-red-100 hover:text-red-700 transition-colors cursor-pointer"
                         >
-                          <CheckCircle2 className="w-3 h-3 group-hover:hidden" />
-                          <RotateCcw className="w-3 h-3 hidden group-hover:inline" />
+                          <CheckCircle2 className="w-3 h-3" />
                           <span>ชำระแล้ว</span>
                         </button>
                       )}
                     </td>
-
-                    {/* Actions */}
-                    <td className="py-3 px-4 text-center">
-                      <div className="flex items-center justify-center gap-1">
-                        <button
-                          onClick={() => handleDelete(bill.id, bill.billing_month)}
-                          title="ลบบิลนี้"
-                          className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
+                    <td className="py-2.5 px-3 text-center">
+                      <button
+                        onClick={() => handleDelete(bill.id, bill.billing_month)}
+                        title="ลบบิลนี้"
+                        className="p-1 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
                     </td>
                   </tr>
                 ))}
