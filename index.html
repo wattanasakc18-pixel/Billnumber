@@ -578,8 +578,8 @@
               <input id="cfgSupabaseUrl" type="text" value="https://crduhrocbxusgigvnivu.supabase.co" readonly class="w-full px-3 py-1.5 bg-slate-100 border border-slate-300 rounded-lg text-xs font-mono text-slate-700 focus:outline-none" />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">anon / public API Key (คัดลอกจาก Project Settings &gt; API ใน Supabase)</label>
-              <input id="cfgSupabaseKey" type="password" placeholder="วาง anon public key ที่ขึ้นต้นด้วย eyJhbGci..." class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">anon / publishable API Key</label>
+              <input id="cfgSupabaseKey" type="password" value="sb_publishable_JmrZOW9MW-J0Kk7nG1RJ8g_9-sUbJRn" placeholder="sb_publishable_..." class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
             </div>
             <div class="flex items-center gap-2 pt-1">
               <button type="button" onclick="saveSupabaseConfig()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5">
@@ -792,10 +792,11 @@ git push -u origin main
     // ================= SUPABASE CLIENT INTEGRATION =================
     let supabaseClient = null;
     const DEFAULT_SUPABASE_URL = 'https://crduhrocbxusgigvnivu.supabase.co';
+    const DEFAULT_SUPABASE_KEY = 'sb_publishable_JmrZOW9MW-J0Kk7nG1RJ8g_9-sUbJRn';
 
     function initSupabase() {
       const savedUrl = localStorage.getItem('supabase_url') || DEFAULT_SUPABASE_URL;
-      const savedKey = localStorage.getItem('supabase_key');
+      const savedKey = localStorage.getItem('supabase_key') || DEFAULT_SUPABASE_KEY;
       const badge = document.getElementById('dbStatusBadge');
       const connStatus = document.getElementById('supabaseConnStatus');
       const keyInput = document.getElementById('cfgSupabaseKey');
